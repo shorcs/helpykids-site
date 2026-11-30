@@ -125,3 +125,6 @@ footer a { color: #fff; }
   .menu.open { display: flex; }
   .nav .btn { display: none; }
 }
+
+.shots-doc { grid-template-columns: repeat(auto-fit, minmax(150px, 220px)); justify-content: center; margin: 18px 0; }
+.shots-doc img { width: 100%; height: auto; }
