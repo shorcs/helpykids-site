@@ -31,7 +31,7 @@
 <main class="wrap">
   <article class="doc">
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective date: November 30, 2026 · Last updated: November 30, 2026</p>
+    <p class="meta">Effective date: December 10, 2026 · Last updated: December 10, 2026</p>
 
     <p>This Privacy Policy explains how the <strong>Helpy Kids</strong> mobile app (in Russian: <em>Помогайка</em>), published by Helpy Kids (“we”, “us”, “our”), handles information. Helpy Kids is a chores and rewards app for children aged 5–15, used under the supervision of a parent or guardian. The app has two ways of working: <strong>Single phone</strong> (the default: no account, no data leaves the device) and <strong>Family</strong> (optional, switched on by a parent, syncs between the family’s phones through the cloud).</p>
 
@@ -58,22 +58,22 @@
     <h2 id="summary">1. Summary</h2>
     <ul>
       <li><strong>Single phone mode</strong> needs no account and no internet. Everything you enter stays <strong>only on your device</strong>.</li>
-      <li><strong>Family mode</strong> is optional and is switched on only by a parent. The parent signs in with a Google account; a child <strong>never</strong> creates an account. Chores, rewards and progress are then synced between the family’s phones through Google’s Firebase cloud services (Firebase Authentication and Cloud Firestore).</li>
-      <li>Photos (avatars and photo reports), the parent PIN and crash logs are <strong>never</strong> uploaded.</li>
+      <li><strong>Family mode</strong> is optional and is switched on only by a parent. The parent signs in with a Google account; a child <strong>never</strong> creates an account. Chores, rewards, progress and the photos described in section 6 are then synced between the family’s phones through Google’s Firebase cloud services (Firebase Authentication and Cloud Firestore). A family can have more than one parent.</li>
+      <li>In Single phone mode photos stay on the device. In Family mode a child’s avatar photo and photo reports of chores are also stored in the family’s cloud (section 6). The parent PIN and crash logs are <strong>never</strong> uploaded.</li>
       <li>There are <strong>no ads</strong>, no analytics or tracking tools, and we do not sell your data. Data in Family mode is used only to sync the family’s phones.</li>
-      <li>You can erase data on your device at any time by uninstalling the app or clearing its storage, and you can ask us to delete the family’s cloud data (see section 11).</li>
+      <li>You can erase data on your device at any time by uninstalling the app or clearing its storage. The owner of a family can delete the family and its cloud data inside the app, and you can also ask us to delete it (see section 11).</li>
     </ul>
 
     <h2 id="single">2. Single phone mode</h2>
     <p>The app stores the following information in its private storage on your device so that it can work. In this mode none of it is sent to us or to anyone else, and the app does not need an account.</p>
     <table>
       <tr><th>Information</th><th>Why the app needs it</th><th>Where it is stored</th></tr>
-      <tr><td>A child’s display name (a nickname is fine), age, gender, chosen avatar (and optionally a photo)</td><td>To show the child’s profile and suggest age-appropriate chores</td><td>On your device only</td></tr>
+      <tr><td>A child’s display name (a nickname is fine), date of birth or age, gender, chosen avatar (and optionally a photo)</td><td>To show the child’s profile and suggest age-appropriate chores</td><td>On your device only</td></tr>
       <tr><td>Chores, completion history, coins, levels, streaks, badges, stickers and pet data</td><td>To run the game: rewards, progress and the weekly summary</td><td>On your device only</td></tr>
       <tr><td>Reward requests and approvals</td><td>To let children request rewards and parents approve them</td><td>On your device only</td></tr>
       <tr><td>Parent PIN</td><td>To protect parent mode from the children</td><td>On your device only</td></tr>
       <tr><td>App settings such as language and the first-run state</td><td>To remember your choices</td><td>On your device only</td></tr>
-      <tr><td>Optional photo reports of finished chores</td><td>To let a parent see the result when reviewing a chore</td><td>On your device only, deleted after the parent’s review</td></tr>
+      <tr><td>Optional photo reports of finished chores</td><td>To let a parent see the result when reviewing a chore</td><td>On your device only, deleted after the parent’s review or when the child takes the mark back</td></tr>
     </table>
 
     <h2 id="family">3. Family mode (optional)</h2>
@@ -81,18 +81,21 @@
     <table>
       <tr><th>Information</th><th>Whose</th><th>Why</th></tr>
       <tr><td>Google account identifier (uid), e-mail address and profile name</td><td>Parent</td><td>To sign the parent in and to identify the family. The password is handled by Google and is never seen by the app or by us.</td></tr>
-      <tr><td>Child’s name (a nickname is fine), age, gender and avatar number</td><td>Child</td><td>To show the child’s profile on the linked phones</td></tr>
-      <tr><td>Chores (title, points, category, “important” flag, schedule, status), rewards (title, cost, request status) and coin events (type, points, time, identifiers)</td><td>Family</td><td>To keep chores, rewards and the coin balance the same on all phones of the family and to let the parent approve</td></tr>
-      <tr><td>Two technical settings: whether the parent may manage the family from the child’s phone (stored with the family and copied to the child’s profile), and a mark showing whether a chore or reward was last edited by a parent or by a child (no name or device identifier)</td><td>Family</td><td>To apply the parent’s choice on the child’s phone and to sync edits made on either phone</td></tr>
+      <tr><td>For each parent in a family: Google account identifier (uid), e-mail address, role (owner or member) and time of joining. A parent’s invitation: an 8-character one-time code valid for 10 minutes.</td><td>Parents</td><td>To let several parents manage one family. The parents of a family can see each other’s e-mail addresses in the app.</td></tr>
+      <tr><td>Child’s name (a nickname is fine), age, date of birth (if entered), gender and avatar number</td><td>Child</td><td>To show the child’s profile on the linked phones</td></tr>
+      <tr><td>Child’s progress: level, number of completed chores, current and best streak, badges, stickers collected, the pet (name, type, mood, last feeding) and the history of earned coins</td><td>Child</td><td>To show the same progress on the linked phones</td></tr>
+      <tr><td>Photos: the child’s avatar photo (if one is set) and the photo report of a chore. Both are reduced in size and stored as encoded images inside the cloud database.</td><td>Child</td><td>To show the avatar and to let the parent see the report on the parent’s phone</td></tr>
+      <tr><td>Chores (title, points, category, “important” flag, schedule, status, completion time and earned coins), rewards (title, cost, request and approval status; including the parent’s own rewards and edits or deletions of the standard ones) and coin events (type, points, time, identifiers)</td><td>Family</td><td>To keep chores, rewards and the coin balance the same on all phones of the family and to let the parent approve</td></tr>
+      <tr><td>Technical settings: whether the parent may manage the family from the child’s phone (stored with the family and copied to the child’s profile), a yes/no flag whether the family has Premium (copied to the child’s profile), and a mark showing whether a chore or reward was last edited by a parent or by a child (no name or device identifier)</td><td>Family</td><td>To apply the parent’s choice on the child’s phone and to sync edits made on either phone</td></tr>
       <tr><td>Pairing code (8 characters, one-time, valid for 10 minutes)</td><td>Family</td><td>To link a child’s phone</td></tr>
       <tr><td>Temporary linking offer, when the child’s phone creates the code (the other way round): the child’s name (a nickname is fine), age, gender, avatar number, an identifier of the child profile and the phone’s anonymous identifier. It is valid for 10 minutes; after the code is used, the record can stay in the cloud until the family’s data is deleted or it expires automatically.</td><td>Child’s phone</td><td>To let the parent link the child’s phone by entering the child’s code</td></tr>
       <tr><td>List of linked devices: an anonymous Firebase identifier and the time of linking</td><td>Child’s phone</td><td>To know which phones belong to the family and to let the parent unlink them</td></tr>
     </table>
     <p><strong>How a child’s phone connects.</strong> The child does not create an account and gives no name or e-mail. The child’s phone signs in to Firebase <em>anonymously</em> (a random technical identifier without any personal details) and is linked to the family by the one-time code that the parent shows. The parent controls linking and can unlink the phone at any time.</p>
-    <p><strong>QR codes.</strong> A pairing code can also be shown as a QR code. Scanning it is done by Google’s code scanner, which is part of Google Play services: the app does not receive camera images and needs no camera permission for scanning. You can always type the code instead.</p>
+    <p><strong>QR codes.</strong> A pairing code can also be shown as a QR code. The same applies to inviting another parent (a QR code with a one-time invitation code). Scanning is done by Google’s code scanner, which is part of Google Play services: the app does not receive camera images and needs no camera permission for scanning. You can always type the code instead.</p>
     <p><strong>Withdrawn chores.</strong> If a child takes back a “done” mark before the parent approves it, a “withdrawn” event with the chore’s details is synced, like the other chore events.</p>
-    <p><strong>Managing from the child’s phone.</strong> A parent can approve chores and rewards, give bonus or penalty coins and edit chores and rewards also on the child’s linked phone, after entering the parent PIN on that phone. The parent can switch this off in the app’s Settings. The PIN itself stays on the device.</p>
-    <p><strong>Not uploaded:</strong> avatar photos and photo reports (they stay on the device), the parent PIN, crash logs, precise location, contacts.</p>
+    <p><strong>Managing from the child’s phone.</strong> A parent can approve chores and rewards, give bonus or penalty coins (Premium) and edit or delete chores and rewards also on the child’s linked phone, after entering the parent PIN on that phone. The parent can switch this off in the app’s Settings. The PIN itself stays on the device.</p>
+    <p><strong>Not uploaded:</strong> the parent PIN, crash logs, precise location, contacts.</p>
     <p><strong>Purpose.</strong> Family-mode data is used only to sync the family’s phones. We do not use it for advertising, profiling or analytics and we do not sell it.</p>
     <p>As with any online service, Google’s Firebase services process technical data needed to deliver the service, such as the IP address of the connection, under Google’s own terms (see section 10).</p>
 
@@ -110,21 +113,23 @@
     <p><strong>Network state.</strong> The app can check whether the phone is online. It is used only to show the sync status and to retry sending when the connection returns; nothing about your network is stored or sent.</p>
 
     <h2 id="photos">6. Photos</h2>
-    <p>Photos taken or chosen inside the app are reduced in size and saved in the app’s private storage on your device. They are not uploaded anywhere by the app, also in Family mode. A photo report is deleted from the device when the parent approves or rejects the chore, cancels or deletes it, or when the chore is reset. (Photo reports are an optional Premium feature that is not yet available.) An avatar photo is kept until you change or remove it, delete the child’s profile, or uninstall the app or clear its data.</p>
+    <p><strong>Single phone mode.</strong> Photos taken or chosen inside the app are reduced in size and saved in the app’s private storage on your device. They are not uploaded anywhere.</p>
+    <p><strong>Family mode.</strong> The child’s avatar photo (if the child has one) and the photo reports of chores are also sent to the family’s cloud database so that the linked phones can show them. Before sending, the app reduces them in size (an avatar to about 256 px, a photo report to about 800 px) and stores them as encoded images in Cloud Firestore; the app does not use Firebase Storage. According to the database access rules, only the family’s parents and the child’s own phone can read them. We do not use photos for anything else.</p>
+    <p><strong>Deleting photos.</strong> A photo report is deleted from the device when the parent approves or rejects the chore, cancels or deletes it, when the child takes the mark back, or when the chore is reset; in Family mode the app also removes its cloud copy. An avatar photo is kept until you change or remove it, delete the child’s profile, or uninstall the app or clear its data; in Family mode the cloud copy is replaced or removed when you change or remove it. Deleting the child or the family also deletes the child’s photos in the cloud (section 11). Photo reports are an optional Premium feature.</p>
 
     <h2 id="crash">7. Crash reports</h2>
     <p>If the app crashes, it can show a short technical log (device model, Android version, app version and the error text). The log does <strong>not</strong> contain children’s names or photos. The app never sends it by itself: it is shared only if you tap “Share” and choose where to send it, for example a messenger or e-mail to us.</p>
 
     <h2 id="children">8. Children’s privacy and parental consent</h2>
     <p>Helpy Kids is designed for children aged 5–15 and is meant to be set up and supervised by a parent or guardian. The parent sets the parent PIN and controls settings, chores, rewards and approvals.</p>
-    <p>We do not knowingly collect personal information directly from children. A child never creates an account, never gives an e-mail address and cannot sign in with Google; the app has no chat, no social features, no advertising and no way for a child to contact us or other people through the app. In Family mode the only information about a child that reaches the cloud is what the parent entered (a nickname, age, gender, avatar number) and the chores, rewards and coin events of the game.</p>
+    <p>We do not knowingly collect personal information directly from children. A child never creates an account, never gives an e-mail address and cannot sign in with Google; the app has no chat, no social features, no advertising and no way for a child to contact us or other people through the app. In Family mode the information about a child that reaches the cloud is what is entered in the app (a nickname, age or date of birth, gender, avatar and, if set, an avatar photo) and the game data: chores, rewards, coin events, progress and photo reports of chores.</p>
     <p><strong>Parental consent.</strong> Family mode is switched on by the parent, who signs in with their own Google account and who alone creates and shows the pairing code. A child’s phone cannot join a family without that code. By turning Family mode on and linking a child’s phone, the parent agrees to the processing described in this policy on behalf of the child. The parent can review, correct and delete this information (sections 11 and 12).</p>
     <p>This approach is intended to be consistent with the U.S. Children’s Online Privacy Protection Act (COPPA), the EU General Data Protection Regulation (including its rules for children) and similar laws. If you are a parent and believe that personal information of your child is stored that you did not intend, please <a href="#contact">contact us</a> and we will delete it.</p>
 
     <h2 id="storage">9. Storage, retention and security</h2>
     <p><strong>On the device.</strong> Data is stored in the app’s private area, which other apps on the device cannot normally read. The parent PIN keeps children out of parent mode; it is not encryption. We recommend using a screen lock on the phone.</p>
-    <p><strong>In the cloud (Family mode).</strong> Data travels over encrypted connections (HTTPS/TLS). Access rules in the database separate families from each other: a parent can reach only their own family’s data, and a linked child’s phone only the data of its own child.</p>
-    <p><strong>Retention.</strong> Family-mode data is kept while the family exists. A pairing code is valid for 10 minutes and can be used once. When a parent unlinks a child’s phone in the app, the record of that device is deleted. The remaining family data is deleted when the family is deleted (section 11).</p>
+    <p><strong>In the cloud (Family mode).</strong> Data travels over encrypted connections (HTTPS/TLS). Access rules in the database separate families from each other: a parent can reach only the data of the family they belong to, and a linked child’s phone only the data of its own child.</p>
+    <p><strong>Retention.</strong> Family-mode data is kept while the family exists. A pairing code is valid for 10 minutes and can be used once. When a parent unlinks a child’s phone in the app, the record of that device is deleted. When a child’s profile is deleted in the app in Family mode, the child’s data in the cloud is deleted as well. The remaining family data is deleted when the family is deleted (section 11).</p>
     <p><strong>Backups.</strong> If Android’s backup is turned on for your device, the system may include the app’s data in your Google account backup and restore it on a new phone. That backup is handled by Google under your own Google account settings, not by us. You can turn it off in your phone’s settings.</p>
 
     <h2 id="sharing">10. Sharing with third parties</h2>
@@ -134,10 +139,10 @@
     <h2 id="deletion">11. Deleting your data</h2>
     <ul>
       <li><strong>On the device:</strong> uninstall the app, or open <em>Android Settings → Apps → Helpy Kids → Storage → Clear data</em>. All profiles, progress and photos on that phone are erased.</li>
-      <li><strong>One child on the phone:</strong> in parent mode, open the ⋮ menu and choose “Delete child profile”. This erases that child’s chores, coins, rewards, progress, badges, pet and photos from the phone.</li>
+      <li><strong>One child:</strong> in parent mode, open the ⋮ menu on the child’s card and choose to delete the profile. This erases that child’s chores, coins, rewards, progress, badges, pet and photos from the phone. In Family mode the child’s data is also deleted from the family’s cloud, and the child’s linked phone disconnects.</li>
       <li><strong>A photo report:</strong> it is removed automatically after the parent’s review.</li>
       <li><strong>Unlinking a child’s phone (Family mode):</strong> the parent can unlink it in the app; the device record is deleted from the cloud.</li>
-      <li><strong>Family data in the cloud:</strong> to have the family’s cloud data (parent sign-in data, child profiles, chores, rewards, coin events, pairing and device records) deleted, write to <a href="mailto:helpykids.support@gmail.com">helpykids.support@gmail.com</a> from the e-mail address of the Google account used for the family. We delete it within a reasonable time, and no later than 30 days. A one-tap “Delete family and all data” function in the app is planned.</li>
+      <li><strong>Family data in the cloud:</strong> the owner of the family (the parent whose Google account created it) can open <em>Settings → Delete family and all data</em> and confirm by typing a word. This deletes the family’s cloud data (child profiles, chores, rewards, coin events, progress, photos, the list of parents, invitations, pairing and device records) and the owner’s sign-in record in the app’s Firebase project. The data on the phones stays, and the Google account itself is not deleted. A parent who joined as a member can leave the family. You can also ask us to delete the family’s cloud data by writing to <a href="mailto:helpykids.support@gmail.com">helpykids.support@gmail.com</a> from the e-mail address of the Google account used for the family; we delete it within a reasonable time, and no later than 30 days.</li>
       <li><strong>Google backup (if enabled):</strong> delete the backup in your Google account settings.</li>
     </ul>
     <p>In Single phone mode we hold no data on our side, so there is nothing for us to delete.</p>
@@ -146,7 +151,7 @@
     <p>Depending on where you live, you may have rights to access, correct, delete or export your personal information and the information about your child, and to object to or restrict its processing. Parents can exercise these rights on behalf of their children. In the app you can see and correct what is stored; for deletion of cloud data, or for any other request or complaint, contact us (section 14). You can also contact your local data protection authority.</p>
 
     <h2 id="changes">13. Changes to this policy</h2>
-    <p>We may update this policy from time to time. The latest version is always on this page with its “last updated” date. If a change is significant, we will also tell you inside the app. Before a new feature changes how data is handled (for example notifications or an optional paid subscription), we will update this policy first and ask for a parent’s consent where the law requires it.</p>
+    <p>We may update this policy from time to time. The latest version is always on this page with its “last updated” date. If a change is significant, we will also tell you inside the app. Before a new feature changes how data is handled (for example notifications or paid features), we will update this policy first and ask for a parent’s consent where the law requires it.</p>
 
     <h2 id="contact">14. Contact us</h2>
     <p>Questions, requests or concerns about privacy:<br>
