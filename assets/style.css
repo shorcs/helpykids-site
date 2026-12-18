@@ -128,3 +128,52 @@ footer a { color: #fff; }
 
 .shots-doc { grid-template-columns: repeat(auto-fit, minmax(150px, 220px)); justify-content: center; margin: 18px 0; }
 .shots-doc img { width: 100%; height: auto; }
+
+/* language switch (RU / EN) */
+.lang-switch { display: flex; align-items: center; gap: 6px; }
+.lang-switch a {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; min-height: 34px;
+  border: 2px solid #e5defb; border-radius: 999px; background: #fff;
+  color: var(--ink); font-weight: 800; font-size: .8rem; text-decoration: none; line-height: 1;
+}
+.lang-switch a:hover { border-color: var(--primary); }
+.lang-switch a[aria-current="true"] { border-color: var(--primary); background: var(--primary-soft); color: var(--primary-dark); }
+.lang-switch img { width: 20px; height: 14px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); display: block; }
+@media (max-width: 820px) {
+  .lang-switch { order: 1; margin-left: auto; }
+  .menu-toggle { order: 2; }
+}
+
+/* keep the header on one line in every language (the Russian menu is longer) */
+.brand, .menu a { white-space: nowrap; }
+.menu { gap: 18px; }
+.nav .btn { white-space: nowrap; }
+@media (max-width: 1240px) and (min-width: 821px) { .nav .btn { display: none; } }
+@media (max-width: 820px) {
+  .nav { gap: 8px; }
+  .brand { font-size: 1.1rem; }
+  .lang-switch { gap: 4px; }
+  .lang-switch a { padding: 4px 8px; gap: 4px; }
+}
+@media (max-width: 380px) {
+  .brand { font-size: 0; }
+}
+
+/* Russian menu is longer: compact it, hide the "coming soon" pill, and use the burger menu up to 1180px */
+.lang-switch { flex-shrink: 0; }
+html[lang="ru"] .menu { gap: 12px; }
+html[lang="ru"] .menu a { font-size: .88rem; }
+html[lang="ru"] .nav .btn { display: none; }
+@media (max-width: 1180px) and (min-width: 821px) {
+  html[lang="ru"] .menu-toggle { display: block; order: 2; }
+  html[lang="ru"] .lang-switch { order: 1; margin-left: auto; }
+  html[lang="ru"] .menu {
+    display: none; position: absolute; left: 0; right: 0; top: 68px; background: var(--bg);
+    flex-direction: column; align-items: flex-start; padding: 14px 20px 20px; gap: 14px; border-bottom: 1px solid #e5defb;
+  }
+  html[lang="ru"] .menu.open { display: flex; }
+}
+
+/* English header: room for the language switch next to the "coming soon" pill */
+@media (min-width: 821px) { html[lang="en"] .nav.wrap { width: min(1240px, 100% - 32px); } }
+@media (max-width: 1272px) and (min-width: 821px) { html[lang="en"] .nav .btn { display: none; } }
