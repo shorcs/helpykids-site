@@ -171,5 +171,10 @@
   });
   m.addEventListener('click', function (e) { if (e.target.tagName === 'A') { m.classList.remove('open'); t.setAttribute('aria-expanded', 'false'); } });
 </script>
+<script>
+  document.querySelectorAll(".lang-switch a").forEach(function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("hk_lang", a.getAttribute("hreflang")); } catch (e) {} });
+  });
+</script>
 </body>
 </html>

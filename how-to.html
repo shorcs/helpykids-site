@@ -2,6 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+  /* Russian/Belarusian browsers open the Russian version once; a flag click is remembered and wins */
+  (function () { try {
+    var c = localStorage.getItem("hk_lang");
+    if (c === "en") return;
+    var l = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    if (c === "ru" || /^(ru|be)(-|$)/i.test(l)) location.replace("ru/how-to.html" + location.hash);
+  } catch (e) {} })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How to use Helpy Kids</title>
   <meta name="description" content="A simple guide to Helpy Kids: quick start, what parents and children do, editing chores, photo reports, optional Family mode with two phones and several parents, and troubleshooting.">
@@ -142,6 +151,11 @@
   t.addEventListener('click', function () {
     var open = m.classList.toggle('open');
     t.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+</script>
+<script>
+  document.querySelectorAll(".lang-switch a").forEach(function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("hk_lang", a.getAttribute("hreflang")); } catch (e) {} });
   });
 </script>
 </body>

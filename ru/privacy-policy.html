@@ -190,5 +190,10 @@
     t.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 </script>
+<script>
+  document.querySelectorAll(".lang-switch a").forEach(function (a) {
+    a.addEventListener("click", function () { try { localStorage.setItem("hk_lang", a.getAttribute("hreflang")); } catch (e) {} });
+  });
+</script>
 </body>
 </html>
