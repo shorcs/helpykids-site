@@ -177,3 +177,25 @@ html[lang="ru"] .nav .btn { display: none; }
 /* English header: room for the language switch next to the "coming soon" pill */
 @media (min-width: 821px) { html[lang="en"] .nav.wrap { width: min(1240px, 100% - 32px); } }
 @media (max-width: 1272px) and (min-width: 821px) { html[lang="en"] .nav .btn { display: none; } }
+
+/* all-languages dropdown */
+.lang-more { position: relative; flex-shrink: 0; background: none; padding: 0; margin: 0; box-shadow: none; border-radius: 0; }
+.lang-more summary {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; min-height: 34px; cursor: pointer;
+  border: 2px solid #e5defb; border-radius: 999px; background: #fff; color: var(--ink);
+  font-weight: 800; font-size: .8rem; line-height: 1; list-style: none;
+}
+.lang-more summary::-webkit-details-marker { display: none; }
+.lang-more summary::after { content: "▾"; font-size: .7rem; }
+.lang-more[open] summary, .lang-more summary:hover { border-color: var(--primary); }
+.lang-more ul {
+  position: absolute; right: 0; top: 42px; z-index: 20; margin: 0; padding: 8px; list-style: none;
+  background: #fff; border-radius: 16px; box-shadow: var(--shadow); border: 1px solid #e5defb;
+  max-height: 70vh; overflow-y: auto; min-width: 200px;
+}
+.lang-more li a { display: block; padding: 8px 12px; border-radius: 10px; color: var(--ink); text-decoration: none; font-weight: 700; font-size: .92rem; white-space: nowrap; }
+.lang-more li a:hover { background: var(--primary-soft); color: var(--primary-dark); }
+/* the "coming soon" pill is hidden in the header in every language (room for the language list) */
+.nav > .btn { display: none; }
+.lang-switch .lang-more li a { display: block; border: 0; border-radius: 10px; background: none; min-height: 0; padding: 8px 12px; gap: 0; font-size: .92rem; }
+.lang-switch .lang-more li a:hover { background: var(--primary-soft); color: var(--primary-dark); }
